@@ -1,0 +1,111 @@
+# Copyright 2025-2026 The MathWorks, Inc.
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - revive # Comprehensive Go linter with extensive rules
+    - gosec # Security scanner for Go code
+    - govet # Go static analyzer for common errors
+    - usetesting #  Static analysis for testing best practices
+    - testifylint # Linter for testify assertions and mocking
+    - depguard # Enforces SDK layering import rules
+    - unused
+    - inamedparam
+    - gochecknoglobals
+    - misspell
+    - tagalign
+    - errcheck
+    - bodyclose
+    - staticcheck
+    - nolintlint
+    - iface
+    - gomodguard_v2
+    - testableexamples
+  disable:
+    # Maybe enable
+    - tagliatelle
+    - thelper
+    - ireturn
+    - exhaustruct
+    - lll
+    # Actually disable these ones
+    - wsl
+    - wrapcheck
+    - paralleltest
+    - nlreturn
+    - godot
+  settings:
+    gomodguard_v2:
+      allowed:
+        - module: golang.org
+          match-type: prefix
+        - module: github.com/google/jsonschema-go
+          match-type: prefix
+        - module: github.com/modelcontextprotocol
+          match-type: prefix
+        - module: github.com/stretchr/testify
+          match-type: prefix
+        - module: github.com/google/uuid
+          match-type: prefix
+        - module: github.com/spf13/pflag
+          match-type: prefix
+        - module: go.opentelemetry.io/otel
+          match-type: prefix
+        - module: go.opentelemetry.io/collector
+          match-type: prefix
+    depguard:
+      rules:
+        # Rule #1: pkg/* may only import internal/adaptors/sdk
+        pkg-controlled-import:
+          list-mode: lax
+          files:
+            - "**/pkg/**/*.go"
+          allow:
+            - "github.com/matlab/matlab-mcp-server/internal/adaptors/sdk"
+          deny:
+            - pkg: "github.com/matlab/matlab-mcp-server/internal/"
+              desc: "pkg/* must not import internal/* directly — only internal/adaptors/sdk/* is allowed"
+        # Rule 2: internal/* must never import pkg/*
+        internal-no-pkg:
+          list-mode: lax
+          files:
+            - "**/internal/**/*.go"
+          deny:
+            - pkg: "github.com/matlab/matlab-mcp-server/pkg/"
+              desc: "internal/* must not import pkg/* — the SDK layer depends on internal, not vice-versa"
+    nolintlint:
+      require-explanation: true
+    revive:
+      rules:
+        # Disable check which requires all packages exports to have documenting string 
+        - name: exported
+          disabled: true
+    usetesting:
+      context-background: true
+      os-temp-dir: true
+  exclusions:
+    generated: lax
+    rules:
+      # Allow underscores in test function names specifically
+      - path: tests/
+        linters:
+          - revive
+        text: "don't use underscores in Go names; method Test"
+      # Roots, sampling and logging are deprecated as of MCP 2026-07-28 (SEP-2577).
+      # The server only advertises earlier protocol versions, where they are still supported.
+      - linters:
+          - staticcheck
+        text: "SA1019: .* is deprecated: the (roots|sampling|logging) feature is deprecated as of protocol version 2026-07-28"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+issues:
+  max-same-issues: 0
+  max-issues-per-linter: 0
+
+run:
+  relative-path-mode: gomod

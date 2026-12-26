@@ -1,0 +1,2 @@
+P | y(12 s) = 0.749999 | tepe = 0.872272 | t = 1.81 s | aşım = 0.00 % | en büyük mutlak fark = 7.874e-10
+PID | y(12 s) = 0.999999 | tepe = 1.164483 | t = 2.50 s | aşım = 16.45 % | en büyük mutlak fark = 4.155e-10

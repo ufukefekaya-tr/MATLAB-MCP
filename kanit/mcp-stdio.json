@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "matlab-mcp-server",
+    "title": "MATLAB MCP Server",
+    "version": "github.com/matlab/matlab-mcp-server v0.18.0"
+  },
+  "tools": [
+    "check_matlab_code",
+    "detect_matlab_toolboxes",
+    "evaluate_matlab_code",
+    "run_matlab_file",
+    "run_matlab_test_file"
+  ]
+}
