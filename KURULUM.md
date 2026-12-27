@@ -4,6 +4,8 @@
 
 ## 1. MATLAB kurulumunu kontrol edin
 
+Öğrenciyseniz ilk olarak [üniversiteniz üzerinden ücretsiz erişimi kontrol edin](OGRENCI_LISANSI.md). Tarayıcıdaki MATLAB Online Basic bu yerel kurulum adımını karşılamaz.
+
 Üretici, yerel MATLAB R2021a veya daha yeni bir sürüm ve geçerli bir lisans istiyor. MATLAB’ı açın, komut penceresinde `version` ve `matlabroot` çalıştırın. Terminalde Windows için `where.exe matlab`, Linux veya macOS için `command -v matlab` ile kurulumun PATH üzerinden bulunabildiğini kontrol edin.
 
 MathWorks, Claude Code, GitHub Copilot CLI ve Codex için [Agentic Toolkit Installer](https://github.com/matlab/agentic-toolkit-installer) öneriyor. Aşağıdaki elle kurulum, sürümü v0.18.0’da sabitlemek içindir. Aynı sunucuyu iki kez eklemeyin.

@@ -4,6 +4,12 @@
 
 MathWorks’ün [MATLAB MCP Server v0.18.0](https://github.com/matlab/matlab-mcp-server/tree/v0.18.0) yazılımı, MCP destekli bir istemci üzerinden yerel MATLAB oturumunda kod incelemeye, betik çalıştırmaya ve test sonuçlarını almaya olanak tanır. Bu bağımsız Türkçe paket özgün kaynak kodunu, kurulum adımlarını ve bir kontrol sistemi örneğini içerir.
 
+## Öğrenciler için ücretsiz erişim
+
+Üniversitenizin kampüs lisansı sizi kapsıyorsa MATLAB’ı bilgisayarınıza ayrıca ücret ödemeden kurabilirsiniz. [Öğrenci hesabıyla erişim ve kurulum adımlarını izleyin](OGRENCI_LISANSI.md).
+
+Ücretsiz MATLAB Online Basic ile PID betiğini tarayıcıda ayda 20 saate kadar deneyebilirsiniz. Bu depodaki MCP sunucusu için bilgisayarınızda lisanslı MATLAB R2021a veya daha yeni bir sürüm gerekir.
+
 ## Bir PID denetleyicinin bedeli ne kadar aşım?
 
 Hedef konumu 1 olan basit bir sistem düşünün. Yalnızca oransal denetimle (P) konum 0,75’e yaklaşıyor. İntegral ve türev terimleri devreye girdiğinde (PID) kalıcı hata sıfıra yaklaşıyor, ancak konum önce 1,1645’e kadar çıkıyor. Mekanik sınır 1,10 olsaydı bu ayar sınırı aşardı.
